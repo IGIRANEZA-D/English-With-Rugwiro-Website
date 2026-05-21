@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="English With Rugwiro — Learn to speak English fluently and confidently. Expert English education by a University of Rwanda graduate based in Kigali.">
+  <meta name="keywords" content="English lessons Rwanda, learn English Kigali, English tutor Rwanda, speak English fluently, English With Rugwiro">
+  <meta property="og:title" content="English With Rugwiro — Speak Fluently. Practice. Speak Confidently.">
+  <meta property="og:description" content="Transform your English with expert coaching from a University of Rwanda graduate.">
+  <meta property="og:type" content="website">
+  <title>English With Rugwiro — Speak Fluently. Practice. Speak Confidently.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================
+       DESIGN TOKENS
+    ================================================ */
+    :root {
+      --navy:        #0D1B3E;
+      --navy-mid:    #152444;
+      --navy-light:  #1E2F52;
+      --gold:        #C49A2A;
+      --gold-light:  #D4AD3A;
+      --gold-pale:   #F0E4B8;
+      --cream:       #F7F2EA;
+      --cream-dark:  #EDE6D8;
+      --white:       #FEFCF8;
+      --charcoal:    #1C1C1E;
+      --text:        #2C2A26;
+      --text-muted:  #7A7568;
+      --text-light:  #A09880;
+      --border:      #E5DDD0;
+      --border-dark: #C8BEB0;
+
+      --ff-display: 'Fraunces', Georgia, serif;
+      --ff-body:    'Outfit', -apple-system, sans-serif;
+
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --t:    0.35s;
+      --ts:   0.65s;
+
+      --mw: 1200px;
+    }
+
+    /* ================================================
+       RESET
+    ================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { font-family: var(--ff-body); color: var(--text); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+    img  { max-width: 100%; height: auto; display: block; }
+    a    { text-decoration: none; color: inherit; }
+    ul   { list-style: none; }
+    button { font-family: var(--ff-body); }
+
+    /* ================================================
+       TYPOGRAPHY SCALE
+    ================================================ */
+    .d-xl  { font-family: var(--ff-display); font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.025em; }
+    .d-lg  { font-family: var(--ff-display); font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 600; line-height: 1.1;  letter-spacing: -0.02em; }
+    .d-md  { font-family: var(--ff-display); font-size: clamp(1.75rem, 3.5vw, 2.75rem); font-weight: 500; line-height: 1.2;  letter-spacing: -0.015em; }
+    .h-sm  { font-family: var(--ff-display); font-size: clamp(1.2rem, 2.5vw, 1.65rem); font-weight: 500; line-height: 1.3; }
+    .lbl   { font-family: var(--ff-body); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    .b-lg  { font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.8; }
+    .b-md  { font-size: 0.95rem; line-height: 1.75; }
+
+    /* ================================================
+       LAYOUT
+    ================================================ */
+    .wrap { max-width: var(--mw); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+    .section-pad { padding: clamp(4rem, 8vw, 7rem) 0; }
+
+    /* ================================================
+       UTILITIES
+    ================================================ */
+    .gold   { color: var(--gold); }
+    .white  { color: var(--white); }
+    .muted  { color: var(--text-muted); }
+    .navy-c { color: var(--navy); }
+
+    /* Section label row */
+    .s-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.25rem;
+      color: var(--gold);
+    }
+    .s-label::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .s-label.center { display: flex; justify-content: center; }
+    .s-label.center::before { display: none; }
+
+    /* Reveal animation */
+    .rv {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .rv.in { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+    .d5 { transition-delay: 0.5s; }
+
+    /* ================================================
+       BUTTONS
+    ================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 28px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease), background var(--t), border-color var(--t), color var(--t);
+      white-space: nowrap;
+    }
+    .btn svg { transition: transform 0.3s var(--ease); flex-shrink: 0; }
+    .btn:hover svg { transform: translateX(4px); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(196,154,42,0.32);
+    }
+
+    .btn-outline-w {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline-w:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-n {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+    }
+    .btn-outline-n:hover {
+      background: var(--navy);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-wa {
+      background: #22C55E;
+      color: #fff;
+    }
+    .btn-wa:hover {
+      background: #16A34A;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(34,197,94,0.32);
+    }
+
+    /* ================================================
+       SCROLL PROGRESS
+    ================================================ */
+    #prog {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--gold);
+      z-index: 300;
+      transition: width 0.08s linear;
+    }
+
+    /* ================================================
+       NAVIGATION
+    ================================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 18px 0;
+      transition: background var(--ts) var(--ease), padding var(--t) var(--ease), box-shadow var(--t) var(--ease);
+    }
+    .nav.scrolled {
+      background: rgba(10, 22, 54, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 12px 0;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.05);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .nav-logo-img {
+      width: 45px; height: 45px;
+      border-radius: 50%;
+      object-fit: contain;
+      object-position: center;
+      background: transparent;
+      padding: 3px;
+      box-sizing: border-box;
+    }
+    .nav-brand-name {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .nav-brand-name span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.68);
+      letter-spacing: 0.02em;
+      position: relative;
+      transition: color var(--t);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--gold);
+      transition: width var(--t) var(--ease);
+    }
+    .nav-link:hover  { color: #fff; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link.active { color: #fff; }
+    .nav-link.active::after { width: 100%; }
+
+    .nav-cta { padding: 10px 22px; font-size: 0.82rem; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      z-index: 210;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 1.5px;
+      background: var(--white);
+      transition: var(--t) var(--ease);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile menu overlay */
+    .mob-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      z-index: 205;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease);
+    }
+    .mob-menu.open { opacity: 1; pointer-events: auto; }
+    .mob-menu .nav-link {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+    }
+    .mob-menu .nav-link::after { display: none; }
+    .mob-menu .nav-link:hover { color: var(--gold); }
+
+    @media (max-width: 1024px) {
+      .nav-links { gap: 20px; }
+      .nav-link { font-size: 0.8rem; }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .nav { padding: 14px 0; }
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 12px 0; }
+      .nav-brand-name { font-size: 0.95rem; }
+    }
+
+    /* ================================================
+       HERO
+    ================================================ */
+    #home {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Atmospheric grid */
+    #home::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+
+    /* Subtle warm glow right side */
+    #home::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%;
+      height: 100%;
+      background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(196,154,42,0.055) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      padding-top: 60px;
+      min-height: 100vh;
+    }
+
+    /* Hero content */
+    .hero-content { 
+      padding: 2.5rem 0;
+      text-align: left;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease) 0.2s forwards;
+    }
+    .hero-eyebrow-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .hero-eyebrow-text {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-h1 {
+      color: var(--white);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease) 0.35s forwards;
+      text-align: left;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-body {
+      color: rgba(255,255,255,0.6);
+      max-width: 460px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease) 0.5s forwards;
+      font-size: 0.95rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease) 0.65s forwards;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.09);
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease) 0.8s forwards;
+    }
+    .hero-stat-num {
+      font-family: var(--ff-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat-num span { color: var(--gold); }
+    .hero-stat-lbl {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 3px;
+      letter-spacing: 0.05em;
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-top: 40px;
+      opacity: 0;
+      animation: fadeLeft 1s var(--ease) 0.4s forwards;
+    }
+
+    .hero-photo-wrap { position: relative; width: 100%; max-width: 460px; }
+
+    .hero-photo-bg {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 78%; height: 84%;
+      background: var(--navy-mid);
+      border: 1px solid rgba(196,154,42,0.18);
+      border-radius: 50%;
+    }
+
+    .hero-photo {
+      position: relative;
+      z-index: 1;
+      width: 90%;
+      margin: 0 auto;
+      display: block;
+      object-fit: cover;
+      object-position: center 30%;
+      max-height: 72vh;
+      filter: contrast(1.06) brightness(1.02);
+      border-radius: 50%;
+    }
+
+    /* Credential badge */
+    .hero-badge {
+      position: absolute;
+      bottom: 44px;
+      left: -20px;
+      z-index: 3;
+      background: var(--white);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 16px 56px rgba(0,0,0,0.14);
+    }
+    .badge-icon {
+      width: 38px; height: 38px;
+      background: var(--gold-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .badge-icon svg { width: 19px; height: 19px; stroke: var(--gold); }
+    .badge-txt strong { display: block; font-size: 0.83rem; font-weight: 700; color: var(--charcoal); }
+    .badge-txt span   { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* Gold corner accent */
+    .hero-corner {
+      position: absolute;
+      top: 104px; right: 0;
+      width: 48px; height: 48px;
+      border-top: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+      opacity: 0.5;
+    }
+
+    @keyframes fadeUp   { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes fadeLeft { from { opacity:0; transform: translateX(36px); } to { opacity:1; transform: translateX(0); } }
+
+    @media (max-width: 1024px) {
+      .hero-grid { gap: 1.5rem; padding-top: 50px; }
+      .hero-content { padding: 3rem 0; }
+      .d-xl { font-size: clamp(2rem, 5vw, 3.5rem); }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+        gap: 2rem;
+        padding-top: 40px;
+        min-height: auto;
+      }
+      .hero-content { padding: 2.5rem 0 2rem; order: 2; text-align: left; }
+      .hero-body { margin: 0 0 1.5rem; }
+      .hero-actions { justify-content: flex-start; gap: 0.75rem; }
+      .hero-stats { justify-content: flex-start; flex-wrap: wrap; }
+      .hero-visual { order: 1; padding-top: 50px; }
+      .hero-photo { max-height: 50vh; }
+      .hero-badge { left: 0; bottom: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid { gap: 1rem; padding-top: 30px; }
+      .hero-content { padding: 1.5rem 0; }
+      .d-xl { font-size: clamp(1.8rem, 4.5vw, 2.8rem); }
+      .hero-h1 { margin-bottom: 0.75rem; line-height: 1.1; }
+      .hero-body { font-size: 0.9rem; margin-bottom: 1rem; }
+      .btn { padding: 11px 22px; font-size: 0.8rem; }
+      .hero-photo { max-height: 45vh; }
+      .hero-stats { gap: 1rem; margin-top: 1rem; padding-top: 1rem; }
+      .hero-stat-num { font-size: 1.2rem; }
+      .hero-stat-lbl { font-size: 0.65rem; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .d-xl { font-size: clamp(1.5rem, 4vw, 2.3rem); }
+      .hero-content { padding: 1rem 0; }
+      .hero-h1 { margin-bottom: 0.5rem; }
+      .hero-body { font-size: 0.85rem; margin-bottom: 1rem; }
+      .hero-actions { flex-direction: column; }
+      .btn { width: 100%; text-align: center; }
+      .hero-photo { max-height: 40vh; width: 85%; }
+      .hero-stats { gap: 0.75rem; }
+      .hero-stat-num { font-size: 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .d-xl { font-size: clamp(1.2rem, 3.5vw, 1.8rem); }
+      .hero-content { padding: 0.75rem 0; }
+      .hero-h1 { margin-bottom: 0.5rem; line-height: 1; }
+      .b-lg { font-size: 0.8rem; }
+      .hero-body { font-size: 0.8rem; line-height: 1.6; }
+      .hero-actions { gap: 0.5rem; }
+      .btn { padding: 10px 16px; font-size: 0.75rem; }
+      .hero-photo { max-height: 35vh; }
+      .hero-stats { gap: 1rem; margin-top: 0.75rem; }
+      .hero-stat-num { font-size: 0.9rem; }
+    }
+
+    /* ================================================
+       ABOUT
+    ================================================ */
+    #about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img-wrap { position: relative; }
+    .about-img-border {
+      position: absolute;
+      top: -20px; left: -20px;
+      right: 20px; bottom: 20px;
+      border: 2px solid var(--gold-pale);
+    }
+    .about-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: top center;
+      filter: contrast(1.04);
+    }
+    .about-cred {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      z-index: 2;
+      background: var(--navy);
+      color: var(--white);
+      padding: 20px 24px;
+      max-width: 195px;
+    }
+    .about-cred-lbl {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+    .about-cred-txt {
+      font-family: var(--ff-display);
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .about-content .d-md { color: var(--charcoal); margin-bottom: 1.25rem; }
+    .about-content .b-lg { color: var(--text-muted); margin-bottom: 1rem; }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+    .av-item { display: flex; align-items: flex-start; gap: 10px; }
+    .av-dot  { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-top: 7px; flex-shrink: 0; }
+    .av-txt  { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-img-wrap { max-width: 360px; margin: 0 auto; }
+      .about-values { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { gap: 2rem; }
+      .about-img-wrap { max-width: 320px; }
+      .about-content .d-md { font-size: clamp(1.5rem, 3.5vw, 2.25rem); }
+    }
+
+    @media (max-width: 480px) {
+      .about-grid { gap: 1.5rem; }
+      .about-img-wrap { max-width: 280px; }
+    }
+
+    /* ================================================
+       WHY SECTION
+    ================================================ */
+    #why { background: var(--cream); }
+
+    .why-hd { text-align: center; max-width: 580px; margin: 0 auto 4rem; }
+    .why-hd .d-md { color: var(--charcoal); margin-bottom: 0.75rem; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .why-card {
+      background: var(--white);
+      padding: 2.25rem 1.75rem;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+    }
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--t) var(--ease);
+    }
+    .why-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.07); }
+    .why-card:hover::before { transform: scaleX(1); }
+
+    .wc-icon {
+      width: 46px; height: 46px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .wc-icon svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .wc-title { font-family: var(--ff-display); font-size: 1.15rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.75rem; }
+    .wc-body  { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; }
+
+    @media (max-width: 900px) {
+      .why-grid { grid-template-columns: 1fr; max-width: 100%; margin: 0 auto; }
+    }
+
+    @media (max-width: 768px) {
+      .why-hd { margin: 0 auto 2.5rem; }
+      .why-card { padding: 1.75rem 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .why-card { padding: 1.5rem 1.25rem; }
+      .wc-title { font-size: 1rem; }
+      .wc-body { font-size: 0.82rem; }
+    }
+
+    /* ================================================
+       VIDEO / WATCH
+    ================================================ */
+    #watch {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    #watch::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(196,154,42,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .watch-hd { text-align: center; margin-bottom: 2.5rem; }
+    .watch-hd .d-md { color: var(--white); margin-bottom: 0.6rem; }
+    .watch-hd p { color: rgba(255,255,255,0.48); }
+
+    .video-frame {
+      max-width: 840px;
+      margin: 0 auto;
+      position: relative;
+      cursor: pointer;
+    }
+    .video-frame::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border: 1px solid rgba(196,154,42,0.2);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .video-ratio {
+      position: relative;
+      padding-bottom: 56.25%;
+      background: var(--navy-light);
+      z-index: 1;
+      background-image: url('https://img.youtube.com/vi/obdA6yR-4Bk/maxresdefault.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .video-ratio::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      z-index: 2;
+    }
+    .video-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      width: 80px;
+      height: 80px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+      box-shadow: 0 8px 32px rgba(196,154,42,0.4);
+    }
+    .video-play-btn:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow: 0 12px 48px rgba(196,154,42,0.6);
+    }
+    .video-play-btn svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--navy);
+      margin-left: 4px;
+    }
+    .video-ratio iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      border: none;
+      z-index: 4;
+      display: none;
+    }
+    .video-ratio.playing iframe {
+      display: block;
+    }
+    .video-ratio.playing::after {
+      display: none;
+    }
+    .video-ratio.playing .video-play-btn {
+      display: none;
+    }
+
+    .watch-cta { text-align: center; margin-top: 2.5rem; }
+    .watch-cta .sub { color: rgba(255,255,255,0.42); margin-top: 0.75rem; font-size: 0.82rem; }
+
+    @media (max-width: 768px) {
+      .video-frame { max-width: 100%; margin: 0 auto; }
+      .watch-hd .d-md { font-size: clamp(1.5rem, 3.5vw, 2.25rem); }
+    }
+
+    @media (max-width: 480px) {
+      .video-play-btn { width: 60px; height: 60px; }
+      .video-play-btn svg { width: 24px; height: 24px; }
+    }
+
+    /* ================================================
+       COURSES
+    ================================================ */
+    #courses { background: var(--white); }
+
+    .courses-hd { margin-bottom: 3.5rem; }
+    .courses-hd .d-md { color: var(--charcoal); margin-bottom: 0.75rem; max-width: 480px; }
+    .courses-hd p     { color: var(--text-muted); max-width: 480px; }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .course-card {
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+    }
+    .course-card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(0,0,0,0.08); }
+
+    .cc-top {
+      background: var(--navy);
+      padding: 2rem 1.75rem 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cc-top.gold-top { background: var(--gold); }
+    .cc-top::after {
+      content: '';
+      position: absolute;
+      bottom: -18px; right: -18px;
+      width: 72px; height: 72px;
+      border: 1.5px solid rgba(255,255,255,0.07);
+      border-radius: 50%;
+    }
+
+    .cc-tag {
+      display: inline-block;
+      padding: 4px 11px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(196,154,42,0.14);
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .cc-tag.dark { background: rgba(13,27,62,0.12); color: var(--navy); }
+
+    .cc-title {
+      font-family: var(--ff-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.3;
+    }
+    .cc-title.navy { color: var(--navy); }
+
+    .cc-icon {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      opacity: 0.22;
+    }
+    .cc-icon svg { width: 34px; height: 34px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .cc-icon.navyIcon svg { stroke: var(--navy); }
+
+    .cc-bottom {
+      padding: 1.5rem 1.75rem 1.75rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cc-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; flex: 1; margin-bottom: 1.25rem; }
+
+    .cc-feats { margin-bottom: 1.5rem; }
+    .cc-feat {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.85rem;
+      color: var(--text);
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cc-feat:last-child { border-bottom: none; }
+    .cc-feat svg { width: 15px; height: 15px; stroke: var(--gold); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    .cc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      transition: color var(--t), gap var(--t);
+    }
+    .cc-link:hover { color: var(--gold); gap: 13px; }
+
+    @media (max-width: 900px) {
+      .courses-grid { grid-template-columns: 1fr; max-width: 100%; margin: 0 auto; }
+    }
+
+    @media (max-width: 768px) {
+      .courses-hd .d-md { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+      .course-card { margin: 0 auto; max-width: 400px; }
+    }
+
+    @media (max-width: 480px) {
+      .cc-top { padding: 1.5rem 1.25rem 1.25rem; }
+      .cc-title { font-size: 1.1rem; }
+      .cc-bottom { padding: 1.25rem; }
+    }
+
+    /* ================================================
+       PODCAST
+    ================================================ */
+    #podcast { background: var(--cream); }
+
+    .pod-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .pod-left .d-md  { color: var(--charcoal); margin-bottom: 1.25rem; }
+    .pod-left .b-lg  { color: var(--text-muted); margin-bottom: 2rem; }
+
+    .pod-platforms { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .plat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border: 1.5px solid var(--border-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: var(--t) var(--ease);
+    }
+    .plat svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+    .plat:hover { border-color: var(--navy); background: var(--navy); color: var(--white); }
+
+    .pod-episodes { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .ep-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      cursor: pointer;
+      transition: border-color var(--t), transform var(--t) var(--ease);
+    }
+    .ep-card:hover { border-color: var(--navy); transform: translateX(6px); }
+
+    .ep-num {
+      font-family: var(--ff-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--cream-dark);
+      min-width: 36px;
+      line-height: 1;
+    }
+    .ep-div { width: 1px; height: 38px; background: var(--border); flex-shrink: 0; }
+    .ep-info { flex: 1; }
+    .ep-title { font-size: 0.92rem; font-weight: 600; color: var(--charcoal); margin-bottom: 3px; }
+    .ep-meta  { font-size: 0.75rem; color: var(--text-muted); }
+
+    .ep-play {
+      width: 35px; height: 35px;
+      border: 1.5px solid var(--border-dark);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: var(--t);
+    }
+    .ep-play svg { width: 12px; height: 12px; fill: var(--navy); }
+    .ep-card:hover .ep-play { background: var(--navy); border-color: var(--navy); }
+    .ep-card:hover .ep-play svg { fill: var(--white); }
+
+    @media (max-width: 900px) {
+      .pod-layout { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      .pod-left .d-md { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+      .pod-platforms { flex-wrap: wrap; }
+      .plat { font-size: 0.75rem; padding: 8px 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .pod-platforms { gap: 0.5rem; }
+      .ep-card { padding: 1rem; gap: 0.75rem; }
+      .ep-num { font-size: 1.1rem; }
+      .ep-title { font-size: 0.85rem; }
+      .ep-meta { font-size: 0.7rem; }
+    }
+
+    /* ================================================
+       STATS
+    ================================================ */
+    #stats {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .stat-item { flex: 1; min-width: 130px; }
+    .stat-num  {
+      font-family: var(--ff-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-num span { color: var(--gold); }
+    .stat-lbl { font-size: 0.82rem; color: rgba(255,255,255,0.45); letter-spacing: 0.05em; }
+    .stat-divider { width: 1px; height: 60px; background: rgba(255,255,255,0.07); }
+    @media (max-width: 900px) {
+      .stats-row { gap: 1rem; }
+    }
+
+    @media (max-width: 768px) {
+      .stat-num { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+      .stat-item { min-width: 100px; }
+    }
+
+    @media (max-width: 700px) { 
+      .stat-divider { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .stat-item { min-width: 80px; }
+      .stat-num { font-size: clamp(1.3rem, 3.5vw, 1.8rem); }
+      .stat-lbl { font-size: 0.75rem; }
+    }
+
+    /* ================================================
+       TESTIMONIALS
+    ================================================ */
+    #testimonials { background: var(--white); }
+
+    .test-hd { text-align: center; max-width: 520px; margin: 0 auto 4rem; }
+    .test-hd .d-md { color: var(--charcoal); }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .test-card {
+      border: 1px solid var(--border);
+      padding: 2rem 1.75rem;
+      transition: border-color var(--t), box-shadow var(--t);
+    }
+    .test-card:hover { border-color: var(--gold); box-shadow: 0 12px 40px rgba(196,154,42,0.07); }
+
+    .test-quote { font-family: var(--ff-display); font-size: 2.75rem; color: var(--gold-pale); line-height: 1; margin-bottom: 0.5rem; }
+
+    .test-stars { display: flex; gap: 3px; margin-bottom: 0.75rem; }
+    .test-stars svg { width: 13px; height: 13px; fill: var(--gold); }
+
+    .test-text { font-size: 0.92rem; color: var(--text); line-height: 1.8; font-style: italic; margin-bottom: 1.5rem; }
+
+    .test-author { display: flex; align-items: center; gap: 11px; }
+    .test-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-display);
+      font-size: 0.95rem;
+      color: var(--gold);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .test-name { font-size: 0.88rem; font-weight: 700; color: var(--charcoal); }
+    .test-role { font-size: 0.75rem; color: var(--text-muted); }
+
+    @media (max-width: 900px) {
+      .test-grid { grid-template-columns: 1fr; max-width: 100%; margin: 0 auto; }
+    }
+
+    @media (max-width: 768px) {
+      .test-hd .d-md { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+      .test-card { max-width: 400px; margin: 0 auto; }
+    }
+
+    @media (max-width: 480px) {
+      .test-card { padding: 1.5rem; }
+      .test-text { font-size: 0.85rem; }
+      .test-name { font-size: 0.8rem; }
+    }
+
+    /* ================================================
+       CONTACT / BOOKING
+    ================================================ */
+    #contact { background: var(--cream); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-left .d-md { color: var(--charcoal); margin-bottom: 1.25rem; }
+    .contact-left .b-lg { color: var(--text-muted); margin-bottom: 2.5rem; }
+
+    .c-methods { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2.5rem; }
+    .c-method  { display: flex; align-items: center; gap: 1.25rem; }
+    .c-m-icon  {
+      width: 46px; height: 46px;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .c-m-icon svg { width: 19px; height: 19px; stroke: var(--gold); fill: none; stroke-width: 1.75; stroke-linecap: round; }
+    .c-m-lbl   { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 3px; }
+    .c-m-val   { font-size: 0.92rem; font-weight: 600; color: var(--charcoal); }
+
+    /* Form */
+    .c-form {
+      background: var(--white);
+      padding: 2.25rem;
+      border: 1px solid var(--border);
+    }
+    .c-form .h-sm { color: var(--charcoal); margin-bottom: 1.75rem; }
+
+    .fg { margin-bottom: 1.25rem; }
+    .fg-lbl {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .fg-inp, .fg-sel, .fg-ta {
+      width: 100%;
+      padding: 13px 15px;
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      font-family: var(--ff-body);
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--t);
+      appearance: none;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+    .fg-inp:focus, .fg-sel:focus, .fg-ta:focus { border-color: var(--navy); }
+    .fg-ta { resize: vertical; min-height: 96px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .f-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background var(--t), transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+    }
+    .f-submit:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(13,27,62,0.2);
+    }
+
+    .f-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem; text-align: center; }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .contact-left .d-md { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+      .c-form { padding: 1.75rem; }
+    }
+
+    @media (max-width: 480px) {
+      .c-methods { gap: 1rem; }
+      .c-form { padding: 1.5rem; }
+      .c-form .h-sm { font-size: 1.1rem; }
+    }
+
+    /* ================================================
+       FOOTER
+    ================================================ */
+    footer {
+      background: var(--charcoal);
+      padding: clamp(3.5rem, 7vw, 6rem) 0 2rem;
+    }
+
+    .foot-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .foot-brand { max-width: 280px; }
+    .foot-logo {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      object-fit: contain;
+      object-position: center;
+      background: transparent;
+      padding: 4px;
+      box-sizing: border-box;
+      margin-bottom: 1.25rem;
+    }
+    .foot-brand-name { font-family: var(--ff-display); font-size: 1.15rem; font-weight: 600; color: var(--white); margin-bottom: 0.75rem; }
+    .foot-brand-name span { color: var(--gold); }
+    .foot-tagline { font-size: 0.84rem; color: rgba(255,255,255,0.4); line-height: 1.7; margin-bottom: 1.5rem; }
+
+    .foot-social { display: flex; gap: 10px; }
+    .soc-link {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(255,255,255,0.14);
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--t);
+    }
+    .soc-link svg { width: 15px; height: 15px; }
+    .soc-link:hover { background: var(--gold); border-color: var(--gold); }
+    .soc-link:hover svg { stroke: var(--navy) !important; fill: var(--navy) !important; }
+
+    .foot-col-ttl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.42);
+      margin-bottom: 1.25rem;
+    }
+    .foot-col-links { display: flex; flex-direction: column; gap: 11px; }
+    .foot-col-link { font-size: 0.84rem; color: rgba(255,255,255,0.55); transition: color var(--t); }
+    .foot-col-link:hover { color: var(--gold); }
+
+    .foot-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .foot-copy { font-size: 0.78rem; color: rgba(255,255,255,0.27); }
+    .foot-copy span { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .foot-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .foot-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 768px) {
+      .foot-top { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      footer { padding: 2.5rem 0 1.5rem; }
+    }
+
+    @media (max-width: 560px) {
+      .foot-top { grid-template-columns: 1fr; gap: 1.5rem; }
+      .foot-brand-name { font-size: 1rem; }
+      .foot-tagline { font-size: 0.78rem; }
+      .foot-col-links { gap: 8px; }
+      .foot-col-link { font-size: 0.78rem; }
+    }
+
+    /* ================================================
+       FLOATING WHATSAPP
+    ================================================ */
+    .wa-float {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 150;
+      width: 54px; height: 54px;
+      background: #22C55E;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(34,197,94,0.42);
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(34,197,94,0.5); }
+    .wa-float svg { width: 27px; height: 27px; fill: #fff; }
+
+    @media (max-width: 768px) {
+      .wa-float { width: 50px; height: 50px; bottom: 20px; right: 20px; }
+      .wa-float svg { width: 24px; height: 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .wa-float { width: 48px; height: 48px; }
+    }
+
+    /* ================================================
+       FORM SUCCESS TOAST
+    ================================================ */
+    .toast {
+      position: fixed;
+      bottom: 90px; right: 24px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      z-index: 400;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.4s var(--ease);
+      pointer-events: none;
+      border-left: 3px solid var(--gold);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div id="prog"></div>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/250786611791?text=Hello%20Rugwiro!%20I%20want%20to%20book%20an%20English%20lesson." class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Toast -->
+<div class="toast" id="toast">Message sent! Redirecting to WhatsApp...</div>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav class="nav" id="mainNav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand">
+        <img src="./www/LOGO_RUGWIRO-removebg-preview.png" alt="Logo" class="nav-logo-img" onerror="this.style.display='none'">
+        <span class="nav-brand-name">English With <span>Rugwiro</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about"        class="nav-link">About</a></li>
+        <li><a href="#courses"      class="nav-link">Courses</a></li>
+        <li><a href="#watch"        class="nav-link">Watch</a></li>
+        <li><a href="#podcast"      class="nav-link">Podcast</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+      </ul>
+
+      <a href="#contact" class="btn btn-gold nav-cta">Book a Session</a>
+
+      <button class="hamburger" id="ham" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mob-menu" id="mobMenu" role="dialog" aria-label="Navigation">
+  <a href="#home"        class="nav-link" onclick="closeMenu()">Home</a>
+  <a href="#about"       class="nav-link" onclick="closeMenu()">About</a>
+  <a href="#courses"     class="nav-link" onclick="closeMenu()">Courses</a>
+  <a href="#watch"       class="nav-link" onclick="closeMenu()">Watch</a>
+  <a href="#podcast"     class="nav-link" onclick="closeMenu()">Podcast</a>
+  <a href="#testimonials" class="nav-link" onclick="closeMenu()">Reviews</a>
+  <a href="#contact"     class="btn btn-gold" onclick="closeMenu()">Book a Session</a>
+</div>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+      <!-- Left: Content -->
+      <div class="hero-content">
+        <h1 class="d-xl hero-h1">
+          Speak English<br>With<br><em>Confidence.</em>
+        </h1>
+
+        <p class="b-lg hero-body">
+          Transform your English communication with expert guidance from a University of Rwanda graduate. Fluency is not a gift — it is a skill you build every day.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-gold">
+            Start Learning Today
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#watch" class="btn btn-outline-w">
+            Watch Free Lesson
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num" data-target="500">0<span>+</span></div>
+            <div class="hero-stat-lbl">Students Taught</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-target="3">0<span>+</span></div>
+            <div class="hero-stat-lbl">Years Teaching</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-target="98">0<span>%</span></div>
+            <div class="hero-stat-lbl">Satisfaction Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Photo -->
+      <div class="hero-visual">
+        <div class="hero-corner"></div>
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-bg"></div>
+          <img
+            src="./www/Fiston.png"
+            alt="Rugwiro — English Educator, Kigali Rwanda"
+            class="hero-photo"
+            onerror="this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80';this.onerror=null;"
+          >
+          <div class="hero-badge">
+            <div class="badge-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div class="badge-txt">
+              <strong>University of Rwanda</strong>
+              <span>Qualified Educator</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<section id="about" class="section-pad">
+  <div class="wrap">
+    <div class="about-grid">
+      <!-- Image -->
+      <div class="about-img-wrap rv">
+        <div class="about-img-border"></div>
+        <img
+          src="./www/RUGWIRO PHOTO.png"
+          alt="Rugwiro — English teacher Rwanda"
+          class="about-img"
+          onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80';this.onerror=null;"
+        >
+        <div class="about-cred">
+          <div class="about-cred-lbl">Qualified</div>
+          <div class="about-cred-txt">University of Rwanda Graduate</div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="about-content rv d2">
+        <div class="s-label lbl">About Rugwiro</div>
+        <h2 class="d-md">A passionate educator on a mission to make you fluent.</h2>
+        <p class="b-lg">
+          I believe that speaking English fluently is not about where you were born — it is about deliberate, consistent practice with the right guidance. As a University of Rwanda graduate, I bring academic discipline and practical teaching to every session.
+        </p>
+        <p class="b-lg">
+          Through YouTube content, podcast episodes, and personal coaching, I have helped hundreds of Rwandans unlock their English potential and communicate confidently in professional settings.
+        </p>
+
+        <div class="about-values">
+          <div class="av-item"><div class="av-dot"></div><span class="av-txt">University-qualified teaching</span></div>
+          <div class="av-item"><div class="av-dot"></div><span class="av-txt">Practical conversation focus</span></div>
+          <div class="av-item"><div class="av-dot"></div><span class="av-txt">Personalized learning paths</span></div>
+          <div class="av-item"><div class="av-dot"></div><span class="av-txt">Daily speaking practice</span></div>
+          <div class="av-item"><div class="av-dot"></div><span class="av-txt">Grammar made simple</span></div>
+          <div class="av-item"><div class="av-dot"></div><span class="av-txt">Confidence-first approach</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+============================================================ -->
+<section id="why" class="section-pad">
+  <div class="wrap">
+    <div class="why-hd rv">
+      <div class="s-label lbl center">Why Choose Us</div>
+      <h2 class="d-md">Everything you need to become fluent</h2>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card rv d1">
+        <div class="wc-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="wc-title">Structured Learning</div>
+        <div class="wc-body">Follow a clear curriculum that takes you from basic conversations to fluent, professional English step by step.</div>
+      </div>
+
+      <div class="why-card rv d2">
+        <div class="wc-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="wc-title">Personal Coaching</div>
+        <div class="wc-body">Get one-on-one attention and feedback tailored specifically to your accent, mistakes, and learning pace.</div>
+      </div>
+
+      <div class="why-card rv d3">
+        <div class="wc-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="wc-title">Flexible Schedule</div>
+        <div class="wc-body">Learn at your own pace with flexible session times that work around your school or work schedule.</div>
+      </div>
+
+      <div class="why-card rv d1">
+        <div class="wc-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="wc-title">Real Conversations</div>
+        <div class="wc-body">Practice with real-world English: interviews, presentations, meetings, and everyday conversations.</div>
+      </div>
+
+      <div class="why-card rv d2">
+        <div class="wc-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0118 0v6M3 18a3 3 0 003 3h1a3 3 0 003-3v-3a3 3 0 00-3-3H6a3 3 0 00-3 3v3zM21 18a3 3 0 01-3 3h-1a3 3 0 01-3-3v-3a3 3 0 013-3h1a3 3 0 013 3v3z"/></svg>
+        </div>
+        <div class="wc-title">Podcast &amp; YouTube</div>
+        <div class="wc-body">Access free English content across YouTube and the podcast — learn anytime, anywhere on any device.</div>
+      </div>
+
+      <div class="why-card rv d3">
+        <div class="wc-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div class="wc-title">Proven Results</div>
+        <div class="wc-body">Join hundreds of students who have transformed from hesitant speakers to confident English communicators.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VIDEO / WATCH
+============================================================ -->
+<section id="watch" class="section-pad">
+  <div class="wrap">
+    <div class="watch-hd rv">
+      <div class="s-label lbl center">Watch &amp; Learn</div>
+      <h2 class="d-md">See the teaching in action</h2>
+      <p class="b-md">Watch a real lesson and experience the clarity and method firsthand.</p>
+    </div>
+
+    <div class="video-frame rv">
+      <div class="video-ratio">
+        <div class="video-play-btn" onclick="playVideo(event)">
+          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21"/></svg>
+        </div>
+        <iframe
+          src="https://www.youtube.com/embed/obdA6yR-4Bk?rel=0&modestbranding=1&color=white"
+          title="English With Rugwiro — Free English Lesson"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="watch-cta rv">
+      <a href="https://www.youtube.com/channel/UCEnglishWithRugwiro" target="_blank" rel="noopener" class="btn btn-gold">
+        More Videos on YouTube
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <p class="sub">New lessons published every week — subscribe and never miss one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COURSES
+============================================================ -->
+<section id="courses" class="section-pad">
+  <div class="wrap">
+    <div class="courses-hd rv">
+      <div class="s-label lbl">Services &amp; Courses</div>
+      <h2 class="d-md">Choose your path to fluency</h2>
+      <p class="b-md muted">Whether you are a beginner or looking to polish your professional English, there is a program designed for your goals.</p>
+    </div>
+
+    <div class="courses-grid">
+      <!-- Card 1 -->
+      <div class="course-card rv d1">
+        <div class="cc-top">
+          <div class="cc-icon">
+            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+          </div>
+          <span class="cc-tag">Beginner</span>
+          <h3 class="cc-title">Foundation English</h3>
+        </div>
+        <div class="cc-bottom">
+          <p class="cc-desc">Build a solid foundation in grammar, vocabulary, and basic conversation. Perfect for those starting from zero or wanting to rebuild confidence.</p>
+          <div class="cc-feats">
+            <div class="cc-feat"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Core grammar principles</div>
+            <div class="cc-feat"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Essential daily vocabulary</div>
+            <div class="cc-feat"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Basic conversation practice</div>
+          </div>
+          <a href="#contact" class="cc-link">
+            Enroll Now
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2 — Featured -->
+      <div class="course-card rv d2">
+        <div class="cc-top gold-top">
+          <div class="cc-icon navyIcon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <span class="cc-tag dark">Most Popular</span>
+          <h3 class="cc-title navy">1-on-1 Coaching</h3>
+        </div>
+        <div class="cc-bottom">
+          <p class="cc-desc">Personalized sessions focused entirely on your goals, weaknesses, and learning style. The fastest path to real improvement.</p>
+          <div class="cc-feats">
+            <div class="cc-feat"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Customized lesson plans</div>
+            <div class="cc-feat"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Live pronunciation feedback</div>
+            <div class="cc-feat"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Flexible booking via WhatsApp</div>
+          </div>
+          <a href="https://wa.me/250786611791?text=Hi%20Rugwiro!%20I%20want%20to%20book%20a%201-on-1%20coaching%20session." target="_blank" class="cc-link">
+            Book via WhatsApp
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="course-card rv d3">
+        <div class="cc-top">
+          <div class="cc-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          </div>
+          <span class="cc-tag">Advanced</span>
+          <h3 class="cc-title">Professional English</h3>
+        </div>
+        <div class="cc-bottom">
+          <p class="cc-desc">Master English for professional environments: presentations, job interviews, business emails, and leadership communication.</p>
+          <div class="cc-feats">
+            <div class="cc-feat"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Business communication</div>
+            <div class="cc-feat"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Presentation &amp; public speaking</div>
+            <div class="cc-feat"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Job interview preparation</div>
+          </div>
+          <a href="#contact" class="cc-link">
+            Enroll Now
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PODCAST
+============================================================ -->
+<section id="podcast" class="section-pad">
+  <div class="wrap">
+    <div class="pod-layout">
+      <!-- Left info -->
+      <div class="pod-left rv">
+        <div class="s-label lbl">Podcast</div>
+        <h2 class="d-md">English lessons you can listen to anywhere</h2>
+        <p class="b-lg">
+          The English With Rugwiro podcast brings you practical lessons, pronunciation tips, vocabulary sessions, and motivational insights — straight to your ears during your commute, workout, or break.
+        </p>
+        <div class="pod-platforms">
+          <a href="https://web.facebook.com/profile.php?id=61553967878865" target="_blank" rel="noopener" class="plat">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Facebook
+          </a>
+          <a href="https://www.youtube.com/channel/UCEnglishWithRugwiro" target="_blank" rel="noopener" class="plat">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/></svg>
+            YouTube
+          </a>
+          <a href="https://wa.me/250786611791" target="_blank" rel="noopener" class="plat">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Episodes -->
+      <div class="pod-episodes rv d2">
+        <div class="ep-card" data-youtube="https://youtu.be/su_9ahxk9fo?si=_ChUYMlMyN_wOAVQ">
+          <div class="ep-num">01</div>
+          <div class="ep-div"></div>
+          <div class="ep-info">
+            <div class="ep-title">Speak English with unshakable confidence using 7 adverbs</div>
+            <div class="ep-meta">Confidence Building · 24 min</div>
+          </div>
+          <div class="ep-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+        </div>
+
+        <div class="ep-card" data-youtube="https://youtu.be/C4HpCD1Z25I?si=BHkRC2Xt1Vrf8M_K">
+          <div class="ep-num">02</div>
+          <div class="ep-div"></div>
+          <div class="ep-info">
+            <div class="ep-title">Secrets to mastering any language</div>
+            <div class="ep-meta">Grammar · 31 min</div>
+          </div>
+          <div class="ep-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+        </div>
+
+        <div class="ep-card" data-youtube="https://youtu.be/obdA6yR-4Bk?si=x7TLmDVp73hGStpU">
+          <div class="ep-num">03</div>
+          <div class="ep-div"></div>
+          <div class="ep-info">
+            <div class="ep-title">4 tips for you to become a confident English speaker</div>
+            <div class="ep-meta">Pronunciation · 28 min</div>
+          </div>
+          <div class="ep-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+        </div>
+
+        <div class="ep-card">
+          <div class="ep-num">04</div>
+          <div class="ep-div"></div>
+          <div class="ep-info">
+            <div class="ep-title">English for Job Interviews: What You Must Know</div>
+            <div class="ep-meta">Professional English · 35 min</div>
+          </div>
+          <div class="ep-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+        </div>
+
+        <div class="ep-card">
+          <div class="ep-num">05</div>
+          <div class="ep-div"></div>
+          <div class="ep-info">
+            <div class="ep-title">10 English Phrases Every Professional Must Know</div>
+            <div class="ep-meta">Vocabulary · 22 min</div>
+          </div>
+          <div class="ep-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS
+============================================================ -->
+<section id="stats" class="section-pad">
+  <div class="wrap">
+    <div class="stats-row">
+      <div class="stat-item rv">
+        <div class="stat-num">500<span>+</span></div>
+        <div class="stat-lbl">Students Empowered</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item rv d1">
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-lbl">Years of Teaching</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item rv d2">
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-lbl">Free Video Lessons</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item rv d3">
+        <div class="stat-num">98<span>%</span></div>
+        <div class="stat-lbl">Student Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section id="testimonials" class="section-pad">
+  <div class="wrap">
+    <div class="test-hd rv">
+      <div class="s-label lbl center">Student Reviews</div>
+      <h2 class="d-md">Real results from real students</h2>
+    </div>
+
+    <div class="test-grid">
+      <div class="test-card rv d1">
+        <div class="test-quote">"</div>
+        <div class="test-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="test-text">Rugwiro changed how I speak English completely. Before his coaching I was too afraid to speak in meetings. Now I present confidently every single week.</p>
+        <div class="test-author">
+          <div class="test-avatar">AM</div>
+          <div>
+            <div class="test-name">Amina Mutoni</div>
+            <div class="test-role">Marketing Manager, Kigali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card rv d2">
+        <div class="test-quote">"</div>
+        <div class="test-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="test-text">The podcast episodes are incredible for learning on the go. My vocabulary improved dramatically in just two months of listening on my commute.</p>
+        <div class="test-author">
+          <div class="test-avatar">JK</div>
+          <div>
+            <div class="test-name">Jean-Claude Kabera</div>
+            <div class="test-role">University Student, Rwanda</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card rv d3">
+        <div class="test-quote">"</div>
+        <div class="test-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="test-text">I passed my English job interview after only 6 weeks of coaching with Rugwiro. His teaching style is patient, clear, and genuinely effective.</p>
+        <div class="test-author">
+          <div class="test-avatar">GU</div>
+          <div>
+            <div class="test-name">Grace Uwamariya</div>
+            <div class="test-role">IT Professional, Kigali</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT / BOOKING
+============================================================ -->
+<section id="contact" class="section-pad">
+  <div class="wrap">
+    <div class="contact-grid">
+      <!-- Left -->
+      <div class="contact-left rv">
+        <div class="s-label lbl">Get In Touch</div>
+        <h2 class="d-md">Ready to speak English fluently?</h2>
+        <p class="b-lg">Book your first session today and take the first real step toward the confident English speaker you have always wanted to be.</p>
+
+        <div class="c-methods">
+          <div class="c-method">
+            <div class="c-m-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.9 12.18 19.79 19.79 0 011.87 3.6 2 2 0 013.85 1.42h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 9.91a16 16 0 006.29 6.29l1.58-1.58a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="c-m-lbl">WhatsApp</div>
+              <div class="c-m-val">+250 786 611 791</div>
+            </div>
+          </div>
+
+          <div class="c-method">
+            <div class="c-m-icon">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </div>
+            <div>
+              <div class="c-m-lbl">Facebook</div>
+              <div class="c-m-val">English With Rugwiro</div>
+            </div>
+          </div>
+
+          <div class="c-method">
+            <div class="c-m-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div>
+              <div class="c-m-lbl">Location</div>
+              <div class="c-m-val">Kigali, Rwanda</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://wa.me/250786611791?text=Hello%20Rugwiro!%20I%20want%20to%20book%20an%20English%20session." target="_blank" rel="noopener" class="btn btn-wa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book Instantly on WhatsApp
+        </a>
+      </div>
+
+      <!-- Form -->
+      <div class="c-form rv d2">
+        <h3 class="h-sm">Send a Message</h3>
+
+        <div class="form-row">
+          <div class="fg">
+            <label class="fg-lbl">First Name</label>
+            <input type="text" class="fg-inp" placeholder="Your name" id="fname">
+          </div>
+          <div class="fg">
+            <label class="fg-lbl">Last Name</label>
+            <input type="text" class="fg-inp" placeholder="Last name" id="lname">
+          </div>
+        </div>
+
+        <div class="fg">
+          <label class="fg-lbl">Phone / WhatsApp</label>
+          <input type="tel" class="fg-inp" placeholder="+250 7XX XXX XXX" id="fphone">
+        </div>
+
+        <div class="fg">
+          <label class="fg-lbl">I am interested in</label>
+          <select class="fg-sel" id="fprogram">
+            <option value="">Select a program...</option>
+            <option>Foundation English (Beginner)</option>
+            <option>1-on-1 Personal Coaching</option>
+            <option>Professional English</option>
+            <option>Podcast &amp; YouTube Content</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+
+        <div class="fg">
+          <label class="fg-lbl">Message</label>
+          <textarea class="fg-ta" placeholder="Tell me about your English learning goals..." id="fmsg"></textarea>
+        </div>
+
+        <button class="f-submit" onclick="submitForm(event)">Send Message →</button>
+        <p class="f-note">You will be redirected to WhatsApp to complete your booking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <!-- Brand -->
+      <div class="foot-brand">
+        <img src="./www/LOGO_RUGWIRO-removebg-preview.png" alt="English With Rugwiro" class="foot-logo" onerror="this.style.display='none'">
+        <div class="foot-brand-name">English With <span>Rugwiro</span></div>
+        <p class="foot-tagline">Speak Fluently. Practice Daily. Speak Confidently. Transforming English learners across Africa one conversation at a time.</p>
+        <div class="foot-social">
+          <a href="https://www.youtube.com/channel/UCEnglishWithRugwiro" target="_blank" rel="noopener" class="soc-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)" stroke="none"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://web.facebook.com/profile.php?id=61553967878865" target="_blank" rel="noopener" class="soc-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)" stroke="none"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://wa.me/250786611791" target="_blank" rel="noopener" class="soc-link" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <div>
+        <div class="foot-col-ttl">Navigate</div>
+        <div class="foot-col-links">
+          <a href="#about"        class="foot-col-link">About Rugwiro</a>
+          <a href="#courses"      class="foot-col-link">Courses</a>
+          <a href="#watch"        class="foot-col-link">Watch</a>
+          <a href="#podcast"      class="foot-col-link">Podcast</a>
+          <a href="#testimonials" class="foot-col-link">Reviews</a>
+        </div>
+      </div>
+
+      <!-- Programs -->
+      <div>
+        <div class="foot-col-ttl">Programs</div>
+        <div class="foot-col-links">
+          <a href="#courses" class="foot-col-link">Foundation English</a>
+          <a href="#courses" class="foot-col-link">1-on-1 Coaching</a>
+          <a href="#courses" class="foot-col-link">Professional English</a>
+          <a href="#podcast" class="foot-col-link">Podcast Lessons</a>
+          <a href="https://www.youtube.com/channel/UCEnglishWithRugwiro" class="foot-col-link" target="_blank">YouTube Channel</a>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <div class="foot-col-ttl">Contact</div>
+        <div class="foot-col-links">
+          <a href="https://wa.me/250786611791" class="foot-col-link" target="_blank">WhatsApp Booking</a>
+          <a href="https://web.facebook.com/profile.php?id=61553967878865" class="foot-col-link" target="_blank">Facebook Page</a>
+          <a href="https://www.youtube.com/channel/UCEnglishWithRugwiro" class="foot-col-link" target="_blank">YouTube Channel</a>
+          <span class="foot-col-link" style="cursor:default;">Kigali, Rwanda</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div class="foot-copy">© 2026 <span>English With Rugwiro</span>. All rights reserved.</div>
+      <div class="foot-copy">Speak Fluently · Practice · Speak Confidently</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  /* ---- Scroll progress + Nav scroll ---- */
+  const prog   = document.getElementById('prog');
+  const nav    = document.getElementById('mainNav');
+
+  window.addEventListener('scroll', () => {
+    const st  = window.scrollY;
+    const dh  = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = ((st / dh) * 100) + '%';
+    nav.classList.toggle('scrolled', st > 60);
+  }, { passive: true });
+
+  /* ---- Mobile menu ---- */
+  const ham     = document.getElementById('ham');
+  const mobMenu = document.getElementById('mobMenu');
+
+  function closeMenu() {
+    ham.classList.remove('open');
+    mobMenu.classList.remove('open');
+    ham.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  ham.addEventListener('click', () => {
+    const isOpen = mobMenu.classList.toggle('open');
+    ham.classList.toggle('open', isOpen);
+    ham.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  /* ---- Intersection Observer (reveal) ---- */
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.rv').forEach(el => revObs.observe(el));
+
+  /* ---- Active nav links ---- */
+  const sections  = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('.nav-links .nav-link');
+
+  const secObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.45 });
+
+  sections.forEach(s => secObs.observe(s));
+
+  /* ---- Form submit → WhatsApp ---- */
+  function submitForm(e) {
+    e.preventDefault();
+    const name    = (document.getElementById('fname').value + ' ' + document.getElementById('lname').value).trim() || 'there';
+    const program = document.getElementById('fprogram').value || 'English lessons';
+    const msg     = document.getElementById('fmsg').value || '';
+    const text    = encodeURIComponent(`Hello Rugwiro! My name is ${name}. I am interested in: ${program}. ${msg}`);
+
+    /* Show toast */
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); }, 3500);
+
+    setTimeout(() => {
+      window.open(`https://wa.me/250786611791?text=${text}`, '_blank');
+    }, 600);
+  }
+
+  /* ---- Episode cards → YouTube ---- */
+  document.querySelectorAll('.ep-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const url = card.getAttribute('data-youtube') || 'https://youtu.be/obdA6yR-4Bk';
+      window.open(url, '_blank');
+    });
+  });
+
+  /* ---- Play video on click ---- */
+  function playVideo(e) {
+    e.preventDefault();
+    const videoRatio = e.target.closest('.video-ratio');
+    videoRatio.classList.add('playing');
+  }
+
+  /* ---- Hero stats counting animation ---- */
+  function animateHeroStats() {
+    const heroStats = document.querySelectorAll('.hero-stat-num[data-target]');
+    heroStats.forEach(stat => {
+      const target = parseInt(stat.getAttribute('data-target'));
+      const suffix = stat.querySelector('span')?.textContent || '';
+      let current = 0;
+      const increment = target / 35;
+      
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        stat.textContent = Math.floor(current) + suffix;
+      }, 30);
+    });
+  }
+
+  /* Trigger hero animation on page load after slight delay */
+  window.addEventListener('load', () => {
+    setTimeout(animateHeroStats, 800);
+  });
+
+  /* ---- Counting animation for stats ---- */
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+        entry.target.classList.add('counted');
+        const numbers = entry.target.querySelectorAll('.stat-num');
+        numbers.forEach(num => {
+          const originalText = num.textContent;
+          const match = originalText.match(/(\d+)(.*)/);
+          if (match) {
+            const finalNum = parseInt(match[1]);
+            const suffix = match[2];
+            let current = 0;
+            const increment = finalNum / 40;
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= finalNum) {
+                current = finalNum;
+                clearInterval(timer);
+              }
+              num.textContent = Math.floor(current) + suffix;
+            }, 25);
+          }
+        });
+        statObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const statsSection = document.getElementById('stats');
+  if (statsSection) statObserver.observe(statsSection);
+
+  /* ---- Keyboard nav for hamburger ---- */
+  ham.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ham.click(); }
+  });
+</script>
+</body>
+</html>

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="English With Rugwiro — Learn to speak English fluently and confidently. Expert English education by a University of Rwanda graduate based in Kigali.">
-  <meta name="keywords" content="English lessons Rwanda, learn English Kigali, English tutor Rwanda, speak English fluently, English With Rugwiro">
-  <meta property="og:title" content="English With Rugwiro — Speak Fluently. Practice. Speak Confidently.">
+  <meta name="description" content="RUGWIRO LANGUAGES — Learn to speak English fluently and confidently. Expert English education by a University of Rwanda graduate based in Kigali.">
+  <meta name="keywords" content="English lessons Rwanda, learn English Kigali, English tutor Rwanda, speak English fluently, RUGWIRO LANGUAGES">
+  <meta property="og:title" content="RUGWIRO LANGUAGES — Speak Fluently. Practice. Speak Confidently.">
   <meta property="og:description" content="Transform your English with expert coaching from a University of Rwanda graduate.">
   <meta property="og:type" content="website">
-  <title>English With Rugwiro — Speak Fluently. Practice. Speak Confidently.</title>
+  <title>RUGWIRO LANGUAGES — Speak Fluently. Practice. Speak Confidently.</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -456,67 +456,157 @@
       padding-top: 40px;
       opacity: 0;
       animation: fadeLeft 1s var(--ease) 0.4s forwards;
+      height: 100%;
+      min-height: 500px;
     }
 
-    .hero-photo-wrap { position: relative; width: 100%; max-width: 460px; }
-
-    .hero-photo-bg {
-      position: absolute;
-      bottom: 0; left: 50%;
-      transform: translateX(-50%);
-      width: 78%; height: 84%;
-      background: var(--navy-mid);
-      border: 1px solid rgba(196,154,42,0.18);
-      border-radius: 50%;
-    }
-
-    .hero-photo {
+    .hero-carousel {
       position: relative;
-      z-index: 1;
-      width: 90%;
-      margin: 0 auto;
-      display: block;
-      object-fit: cover;
-      object-position: center 30%;
-      max-height: 72vh;
-      filter: contrast(1.06) brightness(1.02);
-      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.3);
+      min-height: 500px;
     }
 
-    /* Credential badge */
-    .hero-badge {
+    .carousel-slide {
       position: absolute;
-      bottom: 44px;
-      left: -20px;
-      z-index: 3;
-      background: var(--white);
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      box-shadow: 0 16px 56px rgba(0,0,0,0.14);
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.2s var(--ease);
     }
-    .badge-icon {
-      width: 38px; height: 38px;
-      background: var(--gold-pale);
+
+    .carousel-slide.active {
+      opacity: 1;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(1.1) contrast(1.05);
+    }
+
+    /* Blur gradient overlay */
+    .carousel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(13, 27, 62, 0.45) 0%,
+        rgba(21, 36, 68, 0.35) 50%,
+        rgba(13, 27, 62, 0.55) 100%
+      );
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 2;
+    }
+
+    /* Animated gradient shine effect */
+    .carousel-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(196, 154, 42, 0.08) 50%,
+        transparent 100%
+      );
+      animation: shimmer 4s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { transform: translateX(-100%); }
+      50% { transform: translateX(100%); }
+    }
+
+    /* Fade text animation overlay */
+    .carousel-text-overlay {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      z-index: 4;
+      padding: 2rem;
+      text-align: center;
+      color: var(--white);
+      opacity: 0;
+      animation: textFadeInOut 8s ease-in-out infinite;
     }
-    .badge-icon svg { width: 19px; height: 19px; stroke: var(--gold); }
-    .badge-txt strong { display: block; font-size: 0.83rem; font-weight: 700; color: var(--charcoal); }
-    .badge-txt span   { font-size: 0.72rem; color: var(--text-muted); }
 
-    /* Gold corner accent */
-    .hero-corner {
-      position: absolute;
-      top: 104px; right: 0;
-      width: 48px; height: 48px;
-      border-top: 2px solid var(--gold);
-      border-right: 2px solid var(--gold);
-      opacity: 0.5;
+    .carousel-text-overlay.active {
+      animation: textFadeInOut 8s ease-in-out 0s infinite;
     }
+
+    @keyframes textFadeInOut {
+      0% { opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .carousel-text-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .carousel-text-title {
+      font-family: var(--ff-display);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    .carousel-text-subtitle {
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      opacity: 0.9;
+      max-width: 380px;
+      margin: 0 auto;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Carousel indicators */
+    .carousel-indicators {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: all 0.4s var(--ease);
+    }
+
+    .carousel-dot.active {
+      background: var(--gold);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* Old hero photo styles (hidden) */
+    .hero-photo-wrap { display: none; }
+    .hero-photo-bg { display: none; }
+    .hero-photo { display: none; }
+    .hero-badge { display: none; }
+    .hero-corner { display: none; }
 
     @keyframes fadeUp   { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
     @keyframes fadeLeft { from { opacity:0; transform: translateX(36px); } to { opacity:1; transform: translateX(0); } }
@@ -539,9 +629,10 @@
       .hero-body { margin: 0 0 1.5rem; }
       .hero-actions { justify-content: flex-start; gap: 0.75rem; }
       .hero-stats { justify-content: flex-start; flex-wrap: wrap; }
-      .hero-visual { order: 1; padding-top: 50px; }
-      .hero-photo { max-height: 50vh; }
-      .hero-badge { left: 0; bottom: 30px; }
+      .hero-visual { order: 1; padding-top: 50px; min-height: 400px; }
+      .hero-carousel { min-height: 400px; }
+      .carousel-text-title { font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
+      .carousel-text-subtitle { font-size: clamp(0.8rem, 1.2vw, 0.9rem); }
     }
 
     @media (max-width: 768px) {
@@ -551,10 +642,17 @@
       .hero-h1 { margin-bottom: 0.75rem; line-height: 1.1; }
       .hero-body { font-size: 0.9rem; margin-bottom: 1rem; }
       .btn { padding: 11px 22px; font-size: 0.8rem; }
-      .hero-photo { max-height: 45vh; }
       .hero-stats { gap: 1rem; margin-top: 1rem; padding-top: 1rem; }
       .hero-stat-num { font-size: 1.2rem; }
       .hero-stat-lbl { font-size: 0.65rem; }
+      .hero-visual { order: 1; padding-top: 40px; min-height: 350px; }
+      .hero-carousel { min-height: 350px; border-radius: 12px; }
+      .carousel-text-overlay { padding: 1.5rem; }
+      .carousel-text-title { font-size: clamp(1.1rem, 2vw, 1.5rem); }
+      .carousel-text-subtitle { font-size: clamp(0.75rem, 1rem, 0.85rem); max-width: 300px; }
+      .carousel-indicators { bottom: 16px; gap: 6px; }
+      .carousel-dot { width: 6px; height: 6px; }
+      .carousel-dot.active { width: 20px; }
     }
 
     @media (max-width: 640px) {
@@ -565,9 +663,14 @@
       .hero-body { font-size: 0.85rem; margin-bottom: 1rem; }
       .hero-actions { flex-direction: column; }
       .btn { width: 100%; text-align: center; }
-      .hero-photo { max-height: 40vh; width: 85%; }
       .hero-stats { gap: 0.75rem; }
       .hero-stat-num { font-size: 1rem; }
+      .hero-visual { min-height: 320px; padding-top: 30px; }
+      .hero-carousel { min-height: 320px; }
+      .carousel-text-label { font-size: 0.65rem; margin-bottom: 0.75rem; }
+      .carousel-text-title { font-size: clamp(1rem, 1.8vw, 1.3rem); }
+      .carousel-text-subtitle { font-size: 0.75rem; max-width: 260px; }
+      .carousel-indicators { bottom: 12px; }
     }
 
     @media (max-width: 480px) {
@@ -578,9 +681,16 @@
       .hero-body { font-size: 0.8rem; line-height: 1.6; }
       .hero-actions { gap: 0.5rem; }
       .btn { padding: 10px 16px; font-size: 0.75rem; }
-      .hero-photo { max-height: 35vh; }
       .hero-stats { gap: 1rem; margin-top: 0.75rem; }
       .hero-stat-num { font-size: 0.9rem; }
+      .hero-visual { min-height: 280px; }
+      .hero-carousel { min-height: 280px; }
+      .carousel-text-label { font-size: 0.6rem; letter-spacing: 0.1em; }
+      .carousel-text-title { font-size: clamp(0.95rem, 1.6vw, 1.2rem); }
+      .carousel-text-subtitle { font-size: 0.7rem; max-width: 240px; }
+      .carousel-indicators { gap: 5px; }
+      .carousel-dot { width: 5px; height: 5px; }
+      .carousel-dot.active { width: 16px; }
     }
 
     /* ================================================
@@ -1396,7 +1506,7 @@
     <div class="nav-inner">
       <a href="#home" class="nav-brand">
         <img src="./www/LOGO_RUGWIRO-removebg-preview.png" alt="Logo" class="nav-logo-img" onerror="this.style.display='none'">
-        <span class="nav-brand-name">English With <span>Rugwiro</span></span>
+        <span class="nav-brand-name">RUGWIRO LANGUAGES</span>
       </a>
 
       <ul class="nav-links">
@@ -1469,27 +1579,41 @@
         </div>
       </div>
 
-      <!-- Right: Photo -->
+      <!-- Right: Cinematic Carousel -->
       <div class="hero-visual">
-        <div class="hero-corner"></div>
-        <div class="hero-photo-wrap">
-          <div class="hero-photo-bg"></div>
-          <img
-            src="./www/Fiston.png"
-            alt="Rugwiro — English Educator, Kigali Rwanda"
-            class="hero-photo"
-            onerror="this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80';this.onerror=null;"
-          >
-          <div class="hero-badge">
-            <div class="badge-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
-              </svg>
+        <div class="hero-carousel" id="heroCarousel">
+          <!-- Slide 1: Student Learning -->
+          <div class="carousel-slide active">
+            <img src="./www/girl-studying-university-library.jpg" alt="Student learning English" loading="lazy">
+            <div class="carousel-overlay"></div>
+            <div class="carousel-shine"></div>
+            <div class="carousel-text-overlay active">
+              <div>
+                <div class="carousel-text-label">Interactive Learning</div>
+                <div class="carousel-text-title">Master Every Detail</div>
+                <div class="carousel-text-subtitle">Deep dive into grammar, vocabulary, and pronunciation with structured lessons</div>
+              </div>
             </div>
-            <div class="badge-txt">
-              <strong>University of Rwanda</strong>
-              <span>Qualified Educator</span>
+          </div>
+
+          <!-- Slide 2: Professional Communication -->
+          <div class="carousel-slide">
+            <img src="./www/photo-cheerful-black-woman-with-broad-smile-ponders-idea-solution.jpg" alt="Professional English speaker" loading="lazy">
+            <div class="carousel-overlay"></div>
+            <div class="carousel-shine"></div>
+            <div class="carousel-text-overlay">
+              <div>
+                <div class="carousel-text-label">Expert Coaching</div>
+                <div class="carousel-text-title">Speak with Confidence</div>
+                <div class="carousel-text-subtitle">Real conversations, real feedback, real progress in every session</div>
+              </div>
             </div>
+          </div>
+
+          <!-- Indicators -->
+          <div class="carousel-indicators">
+            <div class="carousel-dot active" onclick="changeSlide(0)"></div>
+            <div class="carousel-dot" onclick="changeSlide(1)"></div>
           </div>
         </div>
       </div>
@@ -1622,7 +1746,7 @@
         </div>
         <iframe
           src="https://www.youtube.com/embed/obdA6yR-4Bk?rel=0&modestbranding=1&color=white"
-          title="English With Rugwiro — Free English Lesson"
+          title="RUGWIRO LANGUAGES — Free English Lesson"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
           loading="lazy">
@@ -1735,7 +1859,7 @@
         <div class="s-label lbl">Podcast</div>
         <h2 class="d-md">English lessons you can listen to anywhere</h2>
         <p class="b-lg">
-          The English With Rugwiro podcast brings you practical lessons, pronunciation tips, vocabulary sessions, and motivational insights — straight to your ears during your commute, workout, or break.
+          The RUGWIRO LANGUAGES podcast brings you practical lessons, pronunciation tips, vocabulary sessions, and motivational insights — straight to your ears during your commute, workout, or break.
         </p>
         <div class="pod-platforms">
           <a href="https://web.facebook.com/profile.php?id=61553967878865" target="_blank" rel="noopener" class="plat">
@@ -1938,7 +2062,7 @@
             </div>
             <div>
               <div class="c-m-lbl">Facebook</div>
-              <div class="c-m-val">English With Rugwiro</div>
+              <div class="c-m-val">RUGWIRO LANGUAGES</div>
             </div>
           </div>
 
@@ -2011,8 +2135,8 @@
     <div class="foot-top">
       <!-- Brand -->
       <div class="foot-brand">
-        <img src="./www/LOGO_RUGWIRO-removebg-preview.png" alt="English With Rugwiro" class="foot-logo" onerror="this.style.display='none'">
-        <div class="foot-brand-name">English With <span>Rugwiro</span></div>
+        <img src="./www/LOGO_RUGWIRO-removebg-preview.png" alt="RUGWIRO LANGUAGES" class="foot-logo" onerror="this.style.display='none'">
+        <div class="foot-brand-name">RUGWIRO LANGUAGES</div>
         <p class="foot-tagline">Speak Fluently. Practice Daily. Speak Confidently. Transforming English learners across Africa one conversation at a time.</p>
         <div class="foot-social">
           <a href="https://www.youtube.com/channel/UCEnglishWithRugwiro" target="_blank" rel="noopener" class="soc-link" aria-label="YouTube">
@@ -2064,7 +2188,7 @@
     </div>
 
     <div class="foot-bottom">
-      <div class="foot-copy">© 2026 <span>English With Rugwiro</span>. All rights reserved.</div>
+      <div class="foot-copy">© 2026 <span>RUGWIRO LANGUAGES</span>. All rights reserved.</div>
       <div class="foot-copy">Speak Fluently · Practice · Speak Confidently</div>
     </div>
   </div>
@@ -2222,6 +2346,35 @@
   ham.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ham.click(); }
   });
+
+  /* ---- Cinematic Carousel ---- */
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.carousel-slide');
+  const indicators = document.querySelectorAll('.carousel-dot');
+  const totalSlides = slides.length;
+
+  function changeSlide(index) {
+    // Remove active class from all slides and indicators
+    slides.forEach(slide => slide.classList.remove('active'));
+    document.querySelectorAll('.carousel-text-overlay').forEach(overlay => overlay.classList.remove('active'));
+    indicators.forEach(dot => dot.classList.remove('active'));
+
+    // Add active class to selected slide and indicator
+    currentSlide = index;
+    slides[currentSlide].classList.add('active');
+    document.querySelectorAll('.carousel-text-overlay')[currentSlide].classList.add('active');
+    indicators[currentSlide].classList.add('active');
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    changeSlide(currentSlide);
+  }
+
+  // Auto-rotate carousel every 8 seconds
+  if (totalSlides > 1) {
+    setInterval(nextSlide, 8000);
+  }
 </script>
 </body>
 </html>

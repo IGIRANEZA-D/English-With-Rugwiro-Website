@@ -1,6 +1,6 @@
-# English With Rugwiro — Website
+# RUGWIRO LANGUAGES — Website
 
-Premium personal brand website for English With Rugwiro.
+Premium personal brand website for RUGWIRO LANGUAGES.
 
 ---
 
@@ -87,4 +87,4 @@ Before deploying, create an `images/` folder and add:
 
 ---
 
-Built with ❤️ for English With Rugwiro — Kigali, Rwanda
+Built with ❤️ for RUGWIRO LANGUAGES — Kigali, Rwanda
